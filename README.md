@@ -13,6 +13,8 @@ corrigido no chute; é sinalizado com a evidência original preservada.
 > Os dados do PDF de exemplo são fictícios, criados para um case prático.
 > Nenhum dado real de fornecedor é usado neste repositório.
 
+![Prévia do case: 104 linhas com OCR, 100 com preço, 4 sem preço, 11 para revisão humana](previa.png)
+
 ## O problema
 
 Todo mês chegam tabelas de preço de fornecedores em PDF, cada uma num
