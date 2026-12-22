@@ -1,5 +1,12 @@
 # Case IA e Automação — Tabelas de Preços em PDF
 
+**Case de automação com regras determinísticas.** Não há IA generativa
+implementada neste protótipo: quem lê o preço é código, quem aponta o que
+está estranho são regras, e quem aprova a exceção é uma pessoa. A IA
+generativa está planejada na arquitetura para interpretar layouts novos de
+fornecedor e resumir condições comerciais — nunca para inventar um dígito
+de preço.
+
 Protótipo de automação para transformar tabelas de preços de fornecedores,
 recebidas em PDF em formatos diferentes, em uma planilha estruturada e
 conferível: uma linha por produto × variação, com código, produto,
@@ -112,6 +119,19 @@ Com o extra de OCR instalado:
 - Planilha com 3 abas: **Preços extraídos**, **Revisão humana** e
   **Resumo e condições**. Linhas amarelas = olhar antes de usar.
 - Tempo de execução: ~12 s com OCR.
+
+Exemplo de saída — recorte da aba **Revisão humana** da planilha gerada
+(as 11 linhas que uma pessoa precisa aprovar antes de usar, cada uma com
+o motivo; nada é corrigido sozinho):
+
+| Código | Produto | Variação | Preço (R$) | Pág. | Motivo |
+|---|---|---|---:|---:|---|
+| JAT-02 | Sofá Jatobá | 3 lugares · Grade 2 | 1.389,00 | 2 | preço fora da sequência das grades (12.950,00 → 1.389,00): possível erro de digitação no PDF, não corrigir sem confirmar com o fornecedor |
+| CAM-01 | Poltrona Cambará | Única · Couro | 7.940,00 | 2 | preço substituído pela errata do documento: conferir antes de publicar |
+| QUA-45 | Mesa lateral Quartzo | Travertino | 2.350,00 | 4 | item com data de saída de linha |
+| ALE-65 | Banqueta Alecrim | Freijó | 1.390,00 | 4 | promoção com prazo: confirmar vigência antes de usar |
+| JUC-01 | Poltrona Juçara | Grade 1–4 e Couro (5 linhas) | 5.290,00–7.350,00 | 5 | página escaneada: conferir visualmente |
+| CAL-01 | Mesa de centro Calcário | Freijó e Travertino (2 linhas) | 3.780,00–4.250,00 | 5 | página escaneada: conferir visualmente |
 
 Sem o extra de OCR: **98 linhas** (97 das páginas de texto + 1 linha explícita de pendência da página escaneada, para digitação manual), 94 com preço e 5 para revisão.
 

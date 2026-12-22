@@ -23,7 +23,9 @@ import pymupdf
 CODE_RE = re.compile(r"^[A-Z]{3}-\d{2,3}$")
 PRICE_RE = re.compile(r"^(?:R\$\s*)?(\d{1,3}(?:\.\d{3})*(?:,\d{2})?|\d+(?:,\d{2})?)$")
 GRADES = ["Grade 1", "Grade 2", "Grade 3", "Grade 4", "Couro"]
-# Restauração de acentos perdidos no OCR (dicionário explícito, auditável)
+# ESPECÍFICO DO PDF DE EXEMPLO: restauração de acentos perdidos no OCR
+# (dicionário explícito e auditável, com os nomes deste documento fictício;
+# um fornecedor real pediria o seu próprio dicionário, não é regra genérica)
 OCR_ACCENTS = {"Jucara": "Juçara", "Calcario": "Calcário", "Freijo": "Freijó",
                "decentro": "de centro", "Moveis": "Móveis"}
 
@@ -270,6 +272,11 @@ def aplicar_validacoes(linhas: list[Linha], texto_completo: str) -> list[Linha]:
                 b.flag(f"preço fora da sequência das grades ({fmt_br(a.preco)} → {fmt_br(b.preco)}): "
                        "possível erro de digitação no PDF, não corrigir sem confirmar com o fornecedor")
     # 2) errata impressa no próprio documento
+    # ESPECÍFICO DO PDF DE EXEMPLO: os códigos e textos abaixo (CAM-01,
+    # QUA-45, ALE-65) são as erratas deste documento fictício, casadas pelo
+    # texto exato. Num fornecedor real, isto viraria uma regra genérica de
+    # errata ou um mapeamento configurável por documento — não confundir
+    # com validação genérica de preço.
     m = re.search(r"Poltrona Cambará \(CAM-01\), couro: R\$ ([\d.]+,\d{2})", texto_completo)
     if m:
         for ln in linhas:
